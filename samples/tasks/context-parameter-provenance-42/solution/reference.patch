@@ -1,0 +1,16 @@
+--- a/src/click/core.py	2026-12-06 08:06:13.357518344 +0530
++++ b/src/click/core.py	2026-12-06 08:06:13.357624192 +0530
+@@ -3823,3 +3823,13 @@
+         return _MultiCommand
+ 
+     raise AttributeError(name)
++
++
++def find_parameter_source(ctx, name, *, inherit=False):
++    current = ctx
++    while current is not None:
++        source = current.get_parameter_source(name)
++        if source is not None or not inherit:
++            return source
++        current = current.parent
++    return None

@@ -1,0 +1,23 @@
+......F..                                                                [100%]
+=================================== FAILURES ===================================
+____________________________ test_rejects[red;red] _____________________________
+
+text = 'red;red'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+        r = invoke(text)
+>       assert r.exit_code == 2 and "Invalid value" in r.output, r.output
+E       AssertionError: ('red', 'red')
+E         
+E       assert (0 == 2)
+E        +  where 0 = <Result okay>.exit_code
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:29: AssertionError
+- generated xml file: /tmp/aquon/aquon-run/evidence/delimited-choice-42/mutant/feature.xml -
+=========================== short test summary info ============================
+FAILED ../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py::test_rejects[red;red]
+1 failed, 8 passed in 0.04s

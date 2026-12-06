@@ -1,0 +1,21 @@
+--- a/src/click/core.py	2026-12-06 08:05:51.881894819 +0530
++++ b/src/click/core.py	2026-12-06 08:05:51.881960888 +0530
+@@ -3823,3 +3823,18 @@
+         return _MultiCommand
+ 
+     raise AttributeError(name)
++
++
++class AliasedGroup(Group):
++    def __init__(self, *args, aliases=None, **kwargs):
++        super().__init__(*args, **kwargs)
++        self.aliases = dict(aliases or {})
++
++    def get_command(self, ctx, cmd_name):
++        direct = super().get_command(ctx, cmd_name)
++        if direct is not None:
++            return direct
++        target = self.aliases.get(cmd_name)
++        if target is None:
++            return None
++        return super().get_command(ctx, target)

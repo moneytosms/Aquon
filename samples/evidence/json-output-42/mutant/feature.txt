@@ -1,0 +1,40 @@
+F.F.                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_indentation_and_unicode _________________________
+
+    def test_indentation_and_unicode():
+        buf = io.StringIO()
+        click.utils.echo_json({"z": "café", "a": 4}, file=buf)
+>       assert buf.getvalue() == '{\n   "z": "café",\n   "a": 4\n}\n'
+E       assert '{\n   "z": "...  "a": 4\n}\n' == '{\n   "z": "...  "a": 4\n}\n'
+E         
+E           {
+E         -    "z": "café",
+E         ?             ^
+E         +    "z": "caf\u00e9",
+E         ?             ^^^^^^
+E              "a": 4
+E           }
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:9: AssertionError
+______________________________ test_error_stream _______________________________
+
+    def test_error_stream():
+        @click.command()
+        def cmd():
+            click.utils.echo_json(["é"], err=True, indent=None)
+        run = CliRunner().invoke(cmd)
+        assert run.exit_code == 0, run.output
+        assert run.stdout == ""
+>       assert run.stderr == '["é"]\n'
+E       assert '["\\u00e9"]\n' == '["é"]\n'
+E         
+E         - ["é"]
+E         + ["\u00e9"]
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:23: AssertionError
+- generated xml file: /tmp/aquon/aquon-run/evidence/json-output-42/mutant/feature.xml -
+=========================== short test summary info ============================
+FAILED ../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py::test_indentation_and_unicode
+FAILED ../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py::test_error_stream
+2 failed, 2 passed in 0.04s

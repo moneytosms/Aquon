@@ -1,0 +1,14 @@
+[
+  "test_feature.py::test_valid[-5]",
+  "test_feature.py::test_valid[0]",
+  "test_feature.py::test_valid[10]",
+  "test_feature.py::test_rejects[-6]",
+  "test_feature.py::test_rejects[-4]",
+  "test_feature.py::test_rejects[11]",
+  "test_feature.py::test_rejects[12]",
+  "test_feature.py::test_rejects[not-a-number]",
+  "test_feature.py::test_custom_and_legacy",
+  "test_feature.py::test_bad_configuration[kwargs0]",
+  "test_feature.py::test_bad_configuration[kwargs1]",
+  "test_feature.py::test_bad_configuration[kwargs2]"
+]

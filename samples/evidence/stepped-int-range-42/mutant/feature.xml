@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="12" time="0.043" timestamp="2026-12-06T08:05:31.084478+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_valid[-5]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_valid[0]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_valid[10]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[-6]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[-4]" time="0.001"><failure message="AssertionError: -4&#10;  &#10;assert (0 == 2)&#10; +  where 0 = &lt;Result okay&gt;.exit_code">value = -4
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+        r = invoke(value)
+&gt;       assert r.exit_code == 2 and "Invalid value" in r.output, r.output
+E       AssertionError: -4
+E         
+E       assert (0 == 2)
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[11]" time="0.001"><failure message="AssertionError: 11&#10;  &#10;assert (0 == 2)&#10; +  where 0 = &lt;Result okay&gt;.exit_code">value = 11
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+        r = invoke(value)
+&gt;       assert r.exit_code == 2 and "Invalid value" in r.output, r.output
+E       AssertionError: 11
+E         
+E       assert (0 == 2)
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[12]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[not-a-number]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_custom_and_legacy" time="0.001"><failure message="assert 0 == 2&#10; +  where 0 = &lt;Result okay&gt;.exit_code&#10; +    where &lt;Result okay&gt; = invoke(6, min=5, max=9, step=2)">def test_custom_and_legacy():
+        assert invoke(7, min=5, max=9, step=2).exit_code == 0
+&gt;       assert invoke(6, min=5, max=9, step=2).exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+E        +    where &lt;Result okay&gt; = invoke(6, min=5, max=9, step=2)
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:25: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_bad_configuration[kwargs0]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_bad_configuration[kwargs1]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_bad_configuration[kwargs2]" time="0.000" /></testsuite></testsuites>

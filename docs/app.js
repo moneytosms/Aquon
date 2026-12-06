@@ -1,0 +1,43 @@
+/* Generated from the two checked-in local validation summaries. */
+"use strict";
+const results = {"42":{"delimited-choice":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.18s","feature_summary":"9 failed in 0.07s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.32s","feature_summary":"9 passed in 0.03s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.888888889,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.06s","feature_summary":"1 failed, 8 passed in 0.04s"}},"stepped-int-range":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s","feature_summary":"12 failed in 0.09s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s","feature_summary":"12 passed in 0.03s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.75,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.27s","feature_summary":"3 failed, 9 passed in 0.04s"}},"json-output":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.17s","feature_summary":"4 failed in 0.05s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.27s","feature_summary":"4 passed in 0.02s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.5,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s","feature_summary":"2 failed, 2 passed in 0.04s"}},"explicit-command-aliases":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.22s","feature_summary":"4 failed in 0.14s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.19s","feature_summary":"4 passed in 0.03s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.75,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.48s","feature_summary":"1 failed, 3 passed in 0.03s"}},"context-parameter-provenance":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.41s","feature_summary":"2 failed in 0.06s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.18s","feature_summary":"2 passed in 0.03s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.33s","feature_summary":"2 failed in 0.03s"}}},"17":{"delimited-choice":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.08s","feature_summary":"9 failed in 0.08s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.37s","feature_summary":"9 passed in 0.03s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.888888889,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.35s","feature_summary":"1 failed, 8 passed in 0.04s"}},"stepped-int-range":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.31s","feature_summary":"12 failed in 0.07s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.49s","feature_summary":"12 passed in 0.03s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.75,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.25s","feature_summary":"3 failed, 9 passed in 0.04s"}},"json-output":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.06s","feature_summary":"4 failed in 0.05s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.20s","feature_summary":"4 passed in 0.02s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.5,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.12s","feature_summary":"2 failed, 2 passed in 0.03s"}},"explicit-command-aliases":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.31s","feature_summary":"4 failed in 0.14s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.23s","feature_summary":"4 passed in 0.02s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.75,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.51s","feature_summary":"1 failed, 3 passed in 0.04s"}},"context-parameter-provenance":{"baseline":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.19s","feature_summary":"2 failed in 0.06s"},"reference":{"regression_exit":0,"feature_exit":0,"reward":1.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.32s","feature_summary":"2 passed in 0.02s"},"mutant":{"regression_exit":0,"feature_exit":1,"reward":0.0,"expected":true,"regression_summary":"2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.57s","feature_summary":"2 failed in 0.03s"}}}};
+function updateSeed(seed) {
+  if (!Object.hasOwn(results,seed)) return;
+  for (const card of document.querySelectorAll("[data-family]")) {
+    const row = results[seed][card.dataset.family];
+    for (const key of ["baseline","reference","mutant"]) {
+      card.querySelector(`[data-key="${key}"]`).textContent = row[key].reward.toFixed(2);
+      card.querySelector(`[data-pytest="${key}"]`).textContent = row[key].feature_summary;
+    }
+  }
+  document.getElementById("download").setAttribute("href",`seed-${seed}.json`);
+  document.getElementById("notice").textContent = `Viewing seed ${seed}, local pytest only.`;
+}
+const seedPicker = document.getElementById("seed");
+seedPicker.addEventListener("change", () => updateSeed(seedPicker.value));
+updateSeed(seedPicker.value);
+
+/* Interactive illustration. It explains recorded work; it does not run a benchmark. */
+const factory = document.getElementById("factory");
+if (factory) {
+  const stages = [
+    ["Pin a clean Click revision", "Patch starts every task from the same untouched commit.", "Click 8.5.1 / cf19179"],
+    ["Assemble five different tasks", "Pip packages instructions, a reference patch, a Dockerfile, and feature and regression tests.", "5 task packages / seed 42"],
+    ["Check the base, fix and near miss", "Pip runs pytest on the clean baseline, the reference patch and the near miss. Every near miss loses credit on at least one feature check.", "Local rewards: 0 / 1 / below 1"]
+  ];
+  const controls = document.getElementById("factory-controls");
+  const phaseButtons = [...controls.querySelectorAll("[data-factory-step]")];
+  const title = document.getElementById("factory-title");
+  const detail = document.getElementById("factory-detail");
+  const outcome = document.getElementById("factory-outcome");
+  for (const btn of phaseButtons) {
+    btn.addEventListener("click", () => {
+      const phase = Number(btn.dataset.factoryStep);
+      if (!stages[phase]) return;
+      for (const button of phaseButtons) button.setAttribute("aria-pressed", String(button === btn));
+      factory.dataset.phase = String(phase);
+      [title.textContent, detail.textContent, outcome.textContent] = stages[phase];
+    });
+  }
+  controls.hidden = false;
+}

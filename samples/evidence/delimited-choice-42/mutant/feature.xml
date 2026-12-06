@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="9" time="0.036" timestamp="2026-12-06T08:05:09.824157+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_valid[red ; blue-('red', 'blue')]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_valid[green;red-('green', 'red')]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_valid[gold-('gold',)]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[red;;blue]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[yellow]" time="0.001" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[RED]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[red;red]" time="0.000"><failure message="AssertionError: ('red', 'red')&#10;  &#10;assert (0 == 2)&#10; +  where 0 = &lt;Result okay&gt;.exit_code">text = 'red;red'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+        r = invoke(text)
+&gt;       assert r.exit_code == 2 and "Invalid value" in r.output, r.output
+E       AssertionError: ('red', 'red')
+E         
+E       assert (0 == 2)
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:29: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[red;blue;green;gold;ivory;pink]" time="0.000" /><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_configuration" time="0.001" /></testsuite></testsuites>

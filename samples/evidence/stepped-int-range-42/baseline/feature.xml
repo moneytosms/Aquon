@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="0.091" timestamp="2026-12-06T08:05:17.064210+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_valid[-5]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = -5
+
+    @pytest.mark.parametrize("value", [-5, 0, 10])
+    def test_valid(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = -5, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_valid[0]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = 0
+
+    @pytest.mark.parametrize("value", [-5, 0, 10])
+    def test_valid(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 0, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_valid[10]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = 10
+
+    @pytest.mark.parametrize("value", [-5, 0, 10])
+    def test_valid(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 10, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[-6]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = -6
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = -6, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[-4]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = -4
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = -4, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[11]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = 11
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 11, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[12]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = 12
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 12, kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_rejects[not-a-number]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">value = 'not-a-number'
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+&gt;       r = invoke(value)
+            ^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'not-a-number', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_custom_and_legacy" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">def test_custom_and_legacy():
+&gt;       assert invoke(7, min=5, max=9, step=2).exit_code == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 7, kwargs = {'max': 9, 'min': 5, 'step': 2}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_bad_configuration[kwargs0]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">kwargs = {'step': 0}
+
+    @pytest.mark.parametrize("kwargs", [{"step": 0}, {"step": True}, {"min": 9, "max": 0}])
+    def test_bad_configuration(kwargs):
+        with pytest.raises(ValueError):
+&gt;           click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:31: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_bad_configuration[kwargs1]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">kwargs = {'step': True}
+
+    @pytest.mark.parametrize("kwargs", [{"step": 0}, {"step": True}, {"min": 9, "max": 0}])
+    def test_bad_configuration(kwargs):
+        with pytest.raises(ValueError):
+&gt;           click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:31: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.stepped-int-range-42.tests.test_feature" name="test_bad_configuration[kwargs2]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'SteppedIntRange'">kwargs = {'max': 0, 'min': 9}
+
+    @pytest.mark.parametrize("kwargs", [{"step": 0}, {"step": True}, {"min": 9, "max": 0}])
+    def test_bad_configuration(kwargs):
+        with pytest.raises(ValueError):
+&gt;           click.types.SteppedIntRange(**kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'click.types' has no attribute 'SteppedIntRange'
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:31: AttributeError</failure></testcase></testsuite></testsuites>

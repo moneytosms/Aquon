@@ -1,0 +1,4 @@
+[
+  "test_feature.py::test_nested_command_source",
+  "test_feature.py::test_nearest_default_shadows_grandparent"
+]

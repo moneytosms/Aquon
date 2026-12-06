@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102633">
+<meta name="description" content="Inspect five coding tasks, their reference patches' recorded scores, and the edge cases that distinguish a good fix from a near miss.">
+<title>Aquon • Coding Task Factory</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+<a href="./" class="brand"><img src="favicon.svg" alt="" width="30" height="30"> Aquon</a>
+<nav aria-label="Main"><a href="demo/">Demo video</a><a href="#example">Worked example</a><a href="#matrix">Evidence</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow inverse">INNODATA AI HACKATHON / TEAM OPTIONAL</p>
+<h1>The test has to<br class="wide"> catch the near miss.</h1>
+<p class="lede">Aquon generates five coding tasks from one clean Click revision and checks that their tests can tell a working fix from a plausible wrong one.</p>
+<div class="hero-actions"><a href="demo/" class="primary">Watch the demo <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#example">Inspect a failed check</a></div></div>
+<figure class="factory" id="factory" data-phase="0" aria-labelledby="factory-title">
+<div class="factory-bar"><span><span class="indicator"></span> FLOOR 01 / AQUON WORKS</span><span>ILLUSTRATED PIPELINE</span></div>
+<svg class="factory-art" viewBox="0 0 600 335" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="aq-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0h22" fill="none" stroke="#3d5964" stroke-opacity=".42"/></pattern>
+    <pattern id="aq-stripe" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="18" fill="#f2c178" opacity=".75"/></pattern>
+    <linearGradient id="aq-steel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#244b58"/><stop offset="1" stop-color="#142e3c"/></linearGradient>
+  </defs>
+  <rect x="0" width="600" height="335" fill="#122c3b"/><rect width="600" height="335" fill="url(#aq-grid)"/>
+  <path d="M0 61h101q11 0 11 12v15M600 61H494q-11 0-11 12v15M299 0v74" fill="none" stroke="#284c5a" stroke-width="10"/>
+  <path d="M0 61h101q11 0 11 12v15M600 61H494q-11 0-11 12v15M299 0v74" fill="none" stroke="#60808a" stroke-width="1"/>
+  <g fill="#9bb9be" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="2">
+    <text x="50" y="49">01 INTAKE</text><text x="220" y="49">02 ASSEMBLY</text><text x="442" y="49">03 CHECK</text>
+  </g>
+  <path d="M12 250h576v21H12z" fill="#0b1d29"/>
+  <path d="M24 235h552a14 14 0 0 1 0 28H24a14 14 0 0 1 0-28Z" fill="#1b4452" stroke="#76959d" stroke-width="2"/>
+  <path d="M25 249h550" fill="none" stroke="#96b5b6" stroke-opacity=".4" stroke-dasharray="5 9" stroke-width="3"/>
+  <g fill="#132d3b" stroke="#597f88" stroke-width="2">
+    <circle cx="24" cy="249" r="8"/><circle cx="146" cy="249" r="8"/><circle cx="253" cy="249" r="8"/><circle cx="359" cy="249" r="8"/><circle cx="456" cy="249" r="8"/><circle cx="576" cy="249" r="8"/>
+  </g>
+  <g class="station station-pin">
+    <path d="M26 222v-100l15-16h103l15 16v100" fill="url(#aq-steel)" stroke="#7097a0" stroke-width="2"/>
+    <rect x="45" y="124" width="96" height="42" rx="4" fill="#0b222d" stroke="#688993"/>
+    <path d="M73 139l-8 7 8 7m41-14 8 7-8 7m-22 3 8-20" stroke="#9cebd5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M48 222v-35h89v35" fill="#0b1f2b" stroke="#678b94" stroke-width="2"/>
+    <path d="M26 174h133v7H26z" fill="url(#aq-stripe)"/>
+    <circle class="station-light" cx="47" cy="113" r="4"/><circle cx="60" cy="113" r="4" fill="#f2c178"/>
+  </g>
+  <g class="station station-build">
+    <path d="M195 222V94l18-13h171l17 13v128" fill="url(#aq-steel)" stroke="#7097a0" stroke-width="2"/>
+    <path d="M216 222v-70q0-19 19-19h125q19 0 19 19v70" fill="#0b1f2b" stroke="#628791" stroke-width="2"/>
+    <path d="M218 98h160v23H218z" fill="#0b222d" stroke="#688993"/>
+    <path d="M231 109h30m9 0h15" stroke="#9cebd5" stroke-width="2.5" stroke-linecap="round"/>
+    <g class="hydraulic"><path d="M290 133h18v30h-18z" fill="#486f79"/><rect x="276" y="162" width="46" height="10" rx="3" fill="#87a5a8"/><path d="M279 174h40v10h-40z" fill="#f2c178"/></g>
+    <path d="M195 194h21v14h-21zm184 0h22v14h-22z" fill="url(#aq-stripe)"/>
+    <circle class="station-light" cx="366" cy="109" r="4"/><circle cx="352" cy="109" r="4" fill="#f2c178"/>
+  </g>
+  <g class="station station-test">
+    <path d="M433 221v-91l14-15h109l15 15v91" fill="url(#aq-steel)" stroke="#7097a0" stroke-width="2"/>
+    <path d="M451 222v-42h101v42" fill="#0b1f2b" stroke="#688993" stroke-width="2"/>
+    <rect x="450" y="133" width="104" height="35" rx="4" fill="#0b222d" stroke="#688993"/>
+    <path d="M469 152h14l6-9 9 14 7-10h27" fill="none" stroke="#9cebd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="station-light" cx="546" cy="123" r="4"/>
+    <path class="scanner" d="M459 187h85" stroke="#a3f3db" stroke-width="2" stroke-dasharray="5 3"/>
+  </g>
+  <g class="shipment" transform="translate(77 199)">
+    <rect width="42" height="33" rx="3" fill="#a3f3db" stroke="#0b1f2b" stroke-width="2"/>
+    <path d="M0 9h42M14 0v9m14-9v9" fill="none" stroke="#38736d" stroke-width="2"/>
+    <path d="M12 19h8m-8 6h18" fill="none" stroke="#18474b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g fill="#173c4a" stroke="#557783" stroke-width="2">
+    <path d="M37 264h14v33H37zm121 0h14v33h-14zm272 0h14v33h-14zm122 0h14v33h-14z"/>
+  </g>
+  <path d="M0 299h600v36H0z" fill="#0b202d"/><path d="M0 299h600" stroke="#456875" stroke-width="2"/>
+  <path d="M184 299h53m22 0h83m34 0h34" stroke="#e0b169" stroke-width="3" stroke-dasharray="10 6"/>
+  <g class="robot robot-left" transform="translate(132 283)">
+    <ellipse cx="0" cy="20" rx="35" ry="5" fill="#071923"/>
+    <path d="M-25 2v-10m50 10v-10M-11 15v5m22-5v5M0-28v-7" stroke="#b0dbd5" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-22" y="-27" width="44" height="43" rx="10" fill="#a3f3db" stroke="#102633" stroke-width="2"/>
+    <rect x="-16" y="-21" width="32" height="18" rx="7" fill="#173746"/>
+    <path d="M-8-12h1m14 0h1m-13 20h10" stroke="#a3f3db" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-35" r="4" fill="#f2c178" stroke="#102633" stroke-width="1"/>
+  </g>
+  <g class="robot robot-right" transform="translate(466 283)">
+    <ellipse cx="0" cy="20" rx="34" ry="5" fill="#071923"/>
+    <path d="M-25 2v-10m50 10v-10M-11 15v5m22-5v5M0-28v-7" stroke="#b0dbd5" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-22" y="-27" width="44" height="43" rx="10" fill="#f2c178" stroke="#102633" stroke-width="2"/>
+    <rect x="-16" y="-21" width="32" height="18" rx="7" fill="#173746"/>
+    <path d="M-8-12h1m14 0h1m-13 20h10" stroke="#f2c178" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-35" r="4" fill="#a3f3db" stroke="#102633" stroke-width="1"/>
+  </g>
+  <g fill="#9bb9be" font-family="ui-monospace,monospace" font-size="11" font-weight="700" letter-spacing="1">
+    <text x="132" y="324" text-anchor="middle">PATCH</text><text x="466" y="324" text-anchor="middle">PIP</text>
+  </g>
+</svg>
+<div class="factory-controls" id="factory-controls" hidden role="group" aria-label="Factory stages">
+<button type="button" data-factory-step="0" aria-pressed="true" aria-controls="factory-state"><span>01</span> Pin</button>
+<button type="button" data-factory-step="1" aria-pressed="false" aria-controls="factory-state"><span>02</span> Package</button>
+<button type="button" data-factory-step="2" aria-pressed="false" aria-controls="factory-state"><span>03</span> Verify</button>
+</div>
+<figcaption id="factory-state" class="factory-state" aria-live="polite" aria-atomic="true">
+<strong id="factory-title">Pin a clean Click revision</strong>
+<span id="factory-detail">Patch starts every task from the same untouched commit.</span>
+<code id="factory-outcome">Click 8.5.1 / cf19179</code>
+</figcaption>
+<noscript><p class="factory-nojs">Next, Aquon packages five tasks and runs local checks against the clean base, the reference patch, and a deliberate near miss.</p></noscript>
+</figure>
+</div></section>
+<section id="example" class="wrap segment">
+<p class="eyebrow">01 / ONE REAL TEST</p><h2>Valid JSON can still be wrong</h2>
+<p class="measure">Click’s new <code>echo_json</code> task requires preserving Unicode and routing output to the requested stream. A near miss escaped the character. Pytest caught it even though Click’s upstream suite stayed green.</p>
+<div class="example">
+<div class="example-main">
+<p class="example-head">Recorded seed 42 example <span>test_error_stream</span></p>
+<pre><code>echo_json(["é"], err=True, indent=None)</code></pre>
+<dl class="compare">
+<div><dt>Expected on stderr</dt><dd><code>["é"]</code></dd></div>
+<div><dt>Near miss on stderr</dt><dd><code>["\u00e9"]</code></dd></div>
+</dl>
+<p class="small">Both representations decode to the same value. The task requires the original character, one trailing newline and empty stdout.</p>
+<details><summary>Read the assertion and failure excerpt</summary><pre><code>assert run.stdout == ""
+assert run.stderr == '["é"]\n'
+# Pytest diff:
+- ["é"]
++ ["\u00e9"]</code></pre></details>
+</div>
+<div class="example-side"><p class="eyebrow">FEATURE CHECKS PASSED</p><p><strong>2/4</strong> Near miss</p><p><strong>4/4</strong> Reference</p><p class="small">Upstream suite passed in both local runs.</p></div>
+</div></section>
+<section id="matrix" class="wrap segment">
+<p class="eyebrow">02 / ALL FIVE TASKS</p><h2>Follow the score back to the task</h2>
+<p class="measure">Choose a seed to compare recorded outcomes. Open a task to read what it asks for and why its deliberately flawed patch lost credit.</p>
+<div class="toolbar">
+<label>Recorded seed <select id="seed"><option value="42">42</option><option value="17">17</option></select></label>
+<a id="download" href="seed-42.json" download>Download summary JSON <span aria-hidden="true">↗</span></a>
+</div>
+<p id="notice" role="status" class="note">Viewing seed 42, local pytest only.</p>
+<div class="matrix" id="tasks">
+<article class="task" data-family="delimited-choice">
+<div class="task-row"><div class="task-title"><span>01</span><h3>Delimited choices</h3></div><div class="scores"><div><span>Unchanged</span><strong data-key="baseline">0.00</strong></div><div><span>Reference</span><strong data-key="reference">1.00</strong></div><div><span>Near miss</span><strong data-key="mutant">0.89</strong></div></div></div>
+<details><summary>Inspect task and result counts</summary><div class="task-detail"><p>Parse a delimited list and keep input order. Reject unknown, empty, duplicated or excessive entries. The near miss accepts repeated choices.</p><dl><div><dt>Unchanged</dt><dd data-pytest="baseline">9 failed in 0.07s</dd></div><div><dt>Reference</dt><dd data-pytest="reference">9 passed in 0.03s</dd></div><div><dt>Near miss</dt><dd data-pytest="mutant">1 failed, 8 passed in 0.04s</dd></div></dl></div></details>
+</article>
+<article class="task" data-family="stepped-int-range">
+<div class="task-row"><div class="task-title"><span>02</span><h3>Stepped integer ranges</h3></div><div class="scores"><div><span>Unchanged</span><strong data-key="baseline">0.00</strong></div><div><span>Reference</span><strong data-key="reference">1.00</strong></div><div><span>Near miss</span><strong data-key="mutant">0.75</strong></div></div></div>
+<details><summary>Inspect task and result counts</summary><div class="task-detail"><p>Accept only integers inside inclusive bounds that fall on a grid anchored at the lower bound. The near miss checks the range but ignores the step grid.</p><dl><div><dt>Unchanged</dt><dd data-pytest="baseline">12 failed in 0.09s</dd></div><div><dt>Reference</dt><dd data-pytest="reference">12 passed in 0.03s</dd></div><div><dt>Near miss</dt><dd data-pytest="mutant">3 failed, 9 passed in 0.04s</dd></div></dl></div></details>
+</article>
+<article class="task" data-family="json-output">
+<div class="task-row"><div class="task-title"><span>03</span><h3>Structured JSON output</h3></div><div class="scores"><div><span>Unchanged</span><strong data-key="baseline">0.00</strong></div><div><span>Reference</span><strong data-key="reference">1.00</strong></div><div><span>Near miss</span><strong data-key="mutant">0.50</strong></div></div></div>
+<details><summary>Inspect task and result counts</summary><div class="task-detail"><p>Emit a JSON document with one trailing newline, preserve Unicode and send it to the requested stream. The near miss escapes non-ASCII characters, changing the text on stdout or stderr.</p><dl><div><dt>Unchanged</dt><dd data-pytest="baseline">4 failed in 0.05s</dd></div><div><dt>Reference</dt><dd data-pytest="reference">4 passed in 0.02s</dd></div><div><dt>Near miss</dt><dd data-pytest="mutant">2 failed, 2 passed in 0.04s</dd></div></dl></div></details>
+</article>
+<article class="task" data-family="explicit-command-aliases">
+<div class="task-row"><div class="task-title"><span>04</span><h3>Explicit command aliases</h3></div><div class="scores"><div><span>Unchanged</span><strong data-key="baseline">0.00</strong></div><div><span>Reference</span><strong data-key="reference">1.00</strong></div><div><span>Near miss</span><strong data-key="mutant">0.75</strong></div></div></div>
+<details><summary>Inspect task and result counts</summary><div class="task-detail"><p>Resolve aliases without creating extra help entries. Real commands win name collisions. The near miss lets an alias override a registered command.</p><dl><div><dt>Unchanged</dt><dd data-pytest="baseline">4 failed in 0.14s</dd></div><div><dt>Reference</dt><dd data-pytest="reference">4 passed in 0.03s</dd></div><div><dt>Near miss</dt><dd data-pytest="mutant">1 failed, 3 passed in 0.03s</dd></div></dl></div></details>
+</article>
+<article class="task" data-family="context-parameter-provenance">
+<div class="task-row"><div class="task-title"><span>05</span><h3>Context parameter provenance</h3></div><div class="scores"><div><span>Unchanged</span><strong data-key="baseline">0.00</strong></div><div><span>Reference</span><strong data-key="reference">1.00</strong></div><div><span>Near miss</span><strong data-key="mutant">0.00</strong></div></div></div>
+<details><summary>Inspect task and result counts</summary><div class="task-detail"><p>Look up where an option came from and prefer the nearest recorded value, including DEFAULT. The near miss skips a nearer DEFAULT source.</p><dl><div><dt>Unchanged</dt><dd data-pytest="baseline">2 failed in 0.06s</dd></div><div><dt>Reference</dt><dd data-pytest="reference">2 passed in 0.03s</dd></div><div><dt>Near miss</dt><dd data-pytest="mutant">2 failed in 0.03s</dd></div></dl></div></details>
+</article>
+</div>
+<p class="small matrix-note">Verified in every listed local trial: 2,434 upstream tests passed. The default profile excludes upstream stress cases. When the regression suite passes, the reward is the fraction of passing feature tests.</p>
+<noscript><p>Interactive seed switching requires JavaScript. The seed 42 scores above and both <a href="seed-42.json">seed 42</a> and <a href="seed-17.json">seed 17</a> summaries remain available.</p></noscript>
+</section>
+<section id="scope" class="verification">
+<div class="wrap segment ver-grid"><div><p class="eyebrow">03 / VERIFICATION SCOPE</p><h2>What ran, and what didn’t</h2><p>Harbor 0.25.0 parsed all ten task configurations. This page presents the recorded local pytest evidence, not a container or a live coding-agent trial.</p></div>
+<div><p class="eyebrow">DOCKER VALIDATION</p><h3>Run on a Docker-enabled host</h3><pre><code>./validate_harbor.sh samples/tasks harbor-jobs</code></pre><p class="small">Expected per task: no-op reward 0, oracle reward 1. Docker trials are not claimed here.</p></div></div>
+</section>
+</main>
+<footer class="wrap foot"><span>Aquon / Team Optional</span><a href="https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">Pinned Click revision ↗</a></footer>
+</body></html>

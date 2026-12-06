@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="9" time="0.067" timestamp="2026-12-06T08:04:56.382673+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_valid[red ; blue-('red', 'blue')]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'red ; blue', result = "('red', 'blue')"
+
+    @pytest.mark.parametrize(("text", "result"), [
+        ("red ; blue", "('red', 'blue')"),
+        ("green;red", "('green', 'red')"),
+        ("gold", "('gold',)"),
+    ])
+    def test_valid(text, result):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'red ; blue', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_valid[green;red-('green', 'red')]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'green;red', result = "('green', 'red')"
+
+    @pytest.mark.parametrize(("text", "result"), [
+        ("red ; blue", "('red', 'blue')"),
+        ("green;red", "('green', 'red')"),
+        ("gold", "('gold',)"),
+    ])
+    def test_valid(text, result):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'green;red', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_valid[gold-('gold',)]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'gold', result = "('gold',)"
+
+    @pytest.mark.parametrize(("text", "result"), [
+        ("red ; blue", "('red', 'blue')"),
+        ("green;red", "('green', 'red')"),
+        ("gold", "('gold',)"),
+    ])
+    def test_valid(text, result):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'gold', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[red;;blue]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'red;;blue'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'red;;blue', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[yellow]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'yellow'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'yellow', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[RED]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'RED'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'RED', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[red;red]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'red;red'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'red;red', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_rejects[red;blue;green;gold;ivory;pink]" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">text = 'red;blue;green;gold;ivory;pink'
+
+    @pytest.mark.parametrize("text", [
+        "red;;blue", "yellow", "RED", "red;red",
+        'red;blue;green;gold;ivory;pink',
+    ])
+    def test_rejects(text):
+&gt;       r = invoke(text)
+            ^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'red;blue;green;gold;ivory;pink', kwargs = {}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.delimited-choice-42.tests.test_feature" name="test_configuration" time="0.000"><failure message="AttributeError: module 'click.types' has no attribute 'DelimitedChoice'">def test_configuration():
+&gt;       assert invoke("red/blue", separator="/", max_items=2).exit_code == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 'red/blue', kwargs = {'max_items': 2, 'separator': '/'}
+
+    def invoke(value, **kwargs):
+&gt;       t = click.types.DelimitedChoice(["red", "blue", "green", "gold", "ivory", "pink"], **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.types' has no attribute 'DelimitedChoice'
+
+../aquon/aquon-run/tasks/delimited-choice-42/tests/test_feature.py:6: AttributeError</failure></testcase></testsuite></testsuites>

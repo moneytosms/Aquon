@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="0.035" timestamp="2026-12-06T08:06:12.956109+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_explicit_alias_and_help" time="0.001" /><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_real_command_wins_collision" time="0.001"><failure message="AssertionError: assert 'canonical\n' == 'real\n'&#10;  &#10;  - real&#10;  + canonical">def test_real_command_wins_collision():
+        app = group({'ls': "list"})
+        @app.command('ls')
+        def real():
+            click.echo("real")
+&gt;       assert CliRunner().invoke(app, ['ls']).output == "real\n"
+E       AssertionError: assert 'canonical\n' == 'real\n'
+E         
+E         - real
+E         + canonical
+
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:27: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_missing_and_chained_aliases" time="0.001" /><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_aliases_are_copied" time="0.001" /></testsuite></testsuites>

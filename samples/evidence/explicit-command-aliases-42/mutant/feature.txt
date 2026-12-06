@@ -1,0 +1,20 @@
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_real_command_wins_collision _______________________
+
+    def test_real_command_wins_collision():
+        app = group({'ls': "list"})
+        @app.command('ls')
+        def real():
+            click.echo("real")
+>       assert CliRunner().invoke(app, ['ls']).output == "real\n"
+E       AssertionError: assert 'canonical\n' == 'real\n'
+E         
+E         - real
+E         + canonical
+
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:27: AssertionError
+- generated xml file: /tmp/aquon/aquon-run/evidence/explicit-command-aliases-42/mutant/feature.xml -
+=========================== short test summary info ============================
+FAILED ../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py::test_real_command_wins_collision
+1 failed, 3 passed in 0.03s

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102633">
+<meta name="description" content="Watch Aquon’s Coding Task Factory prototype and read the walkthrough.">
+<title>Aquon demo video</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+<a href="../" class="brand"><img src="../favicon.svg" alt="" width="30" height="30"> Aquon</a>
+<nav aria-label="Main"><a href="../#example">Worked example</a><a href="../#matrix">Evidence</a></nav>
+</div></header>
+<main id="main" class="wrap segment">
+<p class="eyebrow">INNODATA AI HACKATHON / TEAM OPTIONAL</p>
+<h1 style="font-size:clamp(2.15rem,4.8vw,4.25rem);max-width:none">Aquon’s prototype in action</h1>
+<p class="measure" id="video-description">See how a coding task is packaged and why a patch that still produces valid JSON can lose credit. The walkthrough shows local evidence, not a completed Harbor Docker run.</p>
+<video class="video" controls playsinline preload="metadata" aria-describedby="video-description">
+<source src="../assets/Aquon-Demo.mp4" type="video/mp4">
+Your browser cannot play this video inline. <a href="../assets/Aquon-Demo.mp4">Download the demo MP4</a>.
+</video>
+<div class="video-links"><a href="../assets/Aquon-Demo.mp4" download>Download the demo MP4</a><a href="#walkthrough">Read the walkthrough</a></div>
+<section class="demo-guide" id="walkthrough" aria-labelledby="walkthrough-heading">
+<h2 id="walkthrough-heading">Walkthrough in text</h2>
+<ol>
+<li>Aquon starts from a pinned Click revision. It generates five tasks with instructions, a reference implementation, an environment, and tests.</li>
+<li>The JSON task must preserve Unicode. The test calls the new function with <code>["é"]</code> and expects it on standard error, with one trailing newline and nothing on standard output.</li>
+<li>The near miss escapes the character despite producing valid JSON. It passes two of four feature checks. The correct reference passes all four, and Click’s upstream tests pass in both runs.</li>
+<li>All five local baselines earned zero and all five references earned full credit. Harbor parsed the task configurations, but the walkthrough does not claim container results.</li>
+</ol>
+<p><a href="../#matrix">Inspect all five tasks and download the logs summary</a></p>
+</section>
+</main>
+<footer class="wrap foot"><span>Aquon / Team Optional</span><a href="../">Back to the evidence explorer ↗</a></footer>
+</body></html>

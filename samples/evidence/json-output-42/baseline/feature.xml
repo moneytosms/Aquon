@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.048" timestamp="2026-12-06T08:05:38.081510+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.json-output-42.tests.test_feature" name="test_indentation_and_unicode" time="0.000"><failure message="AttributeError: echo_json">def test_indentation_and_unicode():
+        buf = io.StringIO()
+&gt;       click.utils.echo_json({"z": "café", "a": 4}, file=buf)
+        ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_json'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_json
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.json-output-42.tests.test_feature" name="test_compact_order" time="0.000"><failure message="AttributeError: echo_json">def test_compact_order():
+        buf = io.StringIO()
+&gt;       click.utils.echo_json({"z": [1, 2], "a": True}, file=buf, indent=None)
+        ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_json'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_json
+
+src/click/utils.py:676: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.json-output-42.tests.test_feature" name="test_error_stream" time="0.001"><failure message="AssertionError: &#10;assert 1 == 0&#10; +  where 1 = &lt;Result AttributeError('echo_json')&gt;.exit_code">def test_error_stream():
+        @click.command()
+        def cmd():
+            click.utils.echo_json(["é"], err=True, indent=None)
+        run = CliRunner().invoke(cmd)
+&gt;       assert run.exit_code == 0, run.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = &lt;Result AttributeError('echo_json')&gt;.exit_code
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:21: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.json-output-42.tests.test_feature" name="test_serialization_failure_is_atomic" time="0.000"><failure message="AttributeError: echo_json">def test_serialization_failure_is_atomic():
+        buf = io.StringIO()
+        with pytest.raises(TypeError):
+&gt;           click.utils.echo_json(object(), file=buf)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_json'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: echo_json
+
+src/click/utils.py:676: AttributeError</failure></testcase></testsuite></testsuites>

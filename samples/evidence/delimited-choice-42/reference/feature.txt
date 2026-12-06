@@ -1,0 +1,3 @@
+.........                                                                [100%]
+- generated xml file: /tmp/aquon/aquon-run/evidence/delimited-choice-42/reference/feature.xml -
+9 passed in 0.03s

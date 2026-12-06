@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.035" timestamp="2026-12-06T08:06:34.464759+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.context-parameter-provenance-42.tests.test_feature" name="test_nested_command_source" time="0.001"><failure message="AssertionError: assert '' == 'DEFAULT\n'&#10;  &#10;  - DEFAULT">def test_nested_command_source():
+        @click.group()
+        @click.option("--mode", default="safe")
+        def root(**kwargs):
+            pass
+        @root.command()
+        @click.pass_context
+        def child(ctx):
+            lookup = click.core.find_parameter_source
+            assert lookup(ctx, 'mode') is None
+            click.echo(lookup(ctx, 'mode', inherit=True).name)
+        runner = CliRunner()
+        assert runner.invoke(root, ["--mode", "strict", "child"]).output == "COMMANDLINE\n"
+&gt;       assert runner.invoke(root, ["child"]).output == "DEFAULT\n"
+E       AssertionError: assert '' == 'DEFAULT\n'
+E         
+E         - DEFAULT
+
+../aquon/aquon-run/tasks/context-parameter-provenance-42/tests/test_feature.py:18: AssertionError</failure></testcase><testcase classname="aquon.aquon-run.tasks.context-parameter-provenance-42.tests.test_feature" name="test_nearest_default_shadows_grandparent" time="0.000"><failure message="AssertionError: assert &lt;ParameterSource.COMMANDLINE: 2&gt; is &lt;ParameterSource.DEFAULT: 5&gt;&#10; +  where &lt;ParameterSource.COMMANDLINE: 2&gt; = &lt;function find_parameter_source at 0x7f6f0ee0bce0&gt;(&lt;click.core.Context object at 0x7f6f0ee038f0&gt;, 'mode', inherit=True)&#10; +  and   &lt;ParameterSource.DEFAULT: 5&gt; = ParameterSource.DEFAULT">def test_nearest_default_shadows_grandparent():
+        root = click.Context(click.Command("root"))
+        mid = click.Context(click.Command("mid"), parent=root)
+        leaf = click.Context(click.Command("leaf"), parent=mid)
+        root.set_parameter_source('mode', ParameterSource.COMMANDLINE)
+        mid.set_parameter_source('mode', ParameterSource.DEFAULT)
+        look = click.core.find_parameter_source
+&gt;       assert look(leaf, 'mode', inherit=True) is ParameterSource.DEFAULT
+E       AssertionError: assert &lt;ParameterSource.COMMANDLINE: 2&gt; is &lt;ParameterSource.DEFAULT: 5&gt;
+E        +  where &lt;ParameterSource.COMMANDLINE: 2&gt; = &lt;function find_parameter_source at 0x7f6f0ee0bce0&gt;(&lt;click.core.Context object at 0x7f6f0ee038f0&gt;, 'mode', inherit=True)
+E        +  and   &lt;ParameterSource.DEFAULT: 5&gt; = ParameterSource.DEFAULT
+
+../aquon/aquon-run/tasks/context-parameter-provenance-42/tests/test_feature.py:27: AssertionError</failure></testcase></testsuite></testsuites>

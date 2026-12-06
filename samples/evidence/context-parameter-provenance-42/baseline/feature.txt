@@ -1,0 +1,68 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________ test_nested_command_source __________________________
+
+    def test_nested_command_source():
+        @click.group()
+        @click.option("--mode", default="safe")
+        def root(**kwargs):
+            pass
+        @root.command()
+        @click.pass_context
+        def child(ctx):
+            lookup = click.core.find_parameter_source
+            assert lookup(ctx, 'mode') is None
+            click.echo(lookup(ctx, 'mode', inherit=True).name)
+        runner = CliRunner()
+>       assert runner.invoke(root, ["--mode", "strict", "child"]).output == "COMMANDLINE\n"
+E       AssertionError: assert '' == 'COMMANDLINE\n'
+E         
+E         - COMMANDLINE
+
+../aquon/aquon-run/tasks/context-parameter-provenance-42/tests/test_feature.py:17: AssertionError
+___________________ test_nearest_default_shadows_grandparent ___________________
+
+    def test_nearest_default_shadows_grandparent():
+        root = click.Context(click.Command("root"))
+        mid = click.Context(click.Command("mid"), parent=root)
+        leaf = click.Context(click.Command("leaf"), parent=mid)
+        root.set_parameter_source('mode', ParameterSource.COMMANDLINE)
+        mid.set_parameter_source('mode', ParameterSource.DEFAULT)
+>       look = click.core.find_parameter_source
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/context-parameter-provenance-42/tests/test_feature.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_parameter_source'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+>       raise AttributeError(name)
+E       AttributeError: find_parameter_source
+
+src/click/core.py:3825: AttributeError
+- generated xml file: /tmp/aquon/aquon-run/evidence/context-parameter-provenance-42/baseline/feature.xml -
+=========================== short test summary info ============================
+FAILED ../aquon/aquon-run/tasks/context-parameter-provenance-42/tests/test_feature.py::test_nested_command_source
+FAILED ../aquon/aquon-run/tasks/context-parameter-provenance-42/tests/test_feature.py::test_nearest_default_shadows_grandparent
+2 failed in 0.06s

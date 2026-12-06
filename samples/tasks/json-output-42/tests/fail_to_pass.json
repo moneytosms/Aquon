@@ -1,0 +1,6 @@
+[
+  "test_feature.py::test_indentation_and_unicode",
+  "test_feature.py::test_compact_order",
+  "test_feature.py::test_error_stream",
+  "test_feature.py::test_serialization_failure_is_atomic"
+]

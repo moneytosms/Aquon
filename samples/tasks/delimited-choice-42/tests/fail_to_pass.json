@@ -1,0 +1,11 @@
+[
+  "test_feature.py::test_valid[red ; blue-('red', 'blue')]",
+  "test_feature.py::test_valid[green;red-('green', 'red')]",
+  "test_feature.py::test_valid[gold-('gold',)]",
+  "test_feature.py::test_rejects[red;;blue]",
+  "test_feature.py::test_rejects[yellow]",
+  "test_feature.py::test_rejects[RED]",
+  "test_feature.py::test_rejects[red;red]",
+  "test_feature.py::test_rejects[red;blue;green;gold;ivory;pink]",
+  "test_feature.py::test_configuration"
+]

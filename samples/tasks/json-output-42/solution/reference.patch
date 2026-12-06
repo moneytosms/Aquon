@@ -1,0 +1,15 @@
+--- a/src/click/utils.py	2026-12-06 08:05:31.460015125 +0530
++++ b/src/click/utils.py	2026-12-06 08:05:31.460055585 +0530
+@@ -674,3 +674,12 @@
+         return globals()[f"_{name}"]
+ 
+     raise AttributeError(name)
++
++
++def echo_json(value, *, file=None, err=False, indent=3):
++    import json
++
++    separators = (",", ":") if indent is None else None
++    rendered = json.dumps(value, ensure_ascii=False, indent=indent,
++                          separators=separators)
++    echo(rendered, file=file, err=err)

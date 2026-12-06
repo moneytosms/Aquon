@@ -1,0 +1,46 @@
+....FF..F...                                                             [100%]
+=================================== FAILURES ===================================
+_______________________________ test_rejects[-4] _______________________________
+
+value = -4
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+        r = invoke(value)
+>       assert r.exit_code == 2 and "Invalid value" in r.output, r.output
+E       AssertionError: -4
+E         
+E       assert (0 == 2)
+E        +  where 0 = <Result okay>.exit_code
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:21: AssertionError
+_______________________________ test_rejects[11] _______________________________
+
+value = 11
+
+    @pytest.mark.parametrize("value", [-6, -4, 11, 12, "not-a-number"])
+    def test_rejects(value):
+        r = invoke(value)
+>       assert r.exit_code == 2 and "Invalid value" in r.output, r.output
+E       AssertionError: 11
+E         
+E       assert (0 == 2)
+E        +  where 0 = <Result okay>.exit_code
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:21: AssertionError
+____________________________ test_custom_and_legacy ____________________________
+
+    def test_custom_and_legacy():
+        assert invoke(7, min=5, max=9, step=2).exit_code == 0
+>       assert invoke(6, min=5, max=9, step=2).exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+E        +    where <Result okay> = invoke(6, min=5, max=9, step=2)
+
+../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py:25: AssertionError
+- generated xml file: /tmp/aquon/aquon-run/evidence/stepped-int-range-42/mutant/feature.xml -
+=========================== short test summary info ============================
+FAILED ../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py::test_rejects[-4]
+FAILED ../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py::test_rejects[11]
+FAILED ../aquon/aquon-run/tasks/stepped-int-range-42/tests/test_feature.py::test_custom_and_legacy
+3 failed, 9 passed in 0.04s

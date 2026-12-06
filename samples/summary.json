@@ -1,0 +1,157 @@
+{
+  "delimited-choice-42": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "seed": 42,
+    "archive_sha256": "aa35fd291a6d3d0e282ee4807e8b6ed07cbafb79607bf92096c02718391ad338",
+    "validation": {
+      "baseline": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.18s",
+        "feature_summary": "9 failed in 0.07s"
+      },
+      "reference": {
+        "regression_exit": 0,
+        "feature_exit": 0,
+        "reward": 1.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.32s",
+        "feature_summary": "9 passed in 0.03s"
+      },
+      "mutant": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.888888889,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.06s",
+        "feature_summary": "1 failed, 8 passed in 0.04s"
+      }
+    }
+  },
+  "stepped-int-range-42": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "seed": 42,
+    "archive_sha256": "aa35fd291a6d3d0e282ee4807e8b6ed07cbafb79607bf92096c02718391ad338",
+    "validation": {
+      "baseline": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s",
+        "feature_summary": "12 failed in 0.09s"
+      },
+      "reference": {
+        "regression_exit": 0,
+        "feature_exit": 0,
+        "reward": 1.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s",
+        "feature_summary": "12 passed in 0.03s"
+      },
+      "mutant": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.75,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.27s",
+        "feature_summary": "3 failed, 9 passed in 0.04s"
+      }
+    }
+  },
+  "json-output-42": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "seed": 42,
+    "archive_sha256": "aa35fd291a6d3d0e282ee4807e8b6ed07cbafb79607bf92096c02718391ad338",
+    "validation": {
+      "baseline": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.17s",
+        "feature_summary": "4 failed in 0.05s"
+      },
+      "reference": {
+        "regression_exit": 0,
+        "feature_exit": 0,
+        "reward": 1.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.27s",
+        "feature_summary": "4 passed in 0.02s"
+      },
+      "mutant": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.5,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s",
+        "feature_summary": "2 failed, 2 passed in 0.04s"
+      }
+    }
+  },
+  "explicit-command-aliases-42": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "seed": 42,
+    "archive_sha256": "aa35fd291a6d3d0e282ee4807e8b6ed07cbafb79607bf92096c02718391ad338",
+    "validation": {
+      "baseline": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.22s",
+        "feature_summary": "4 failed in 0.14s"
+      },
+      "reference": {
+        "regression_exit": 0,
+        "feature_exit": 0,
+        "reward": 1.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.19s",
+        "feature_summary": "4 passed in 0.03s"
+      },
+      "mutant": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.75,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.48s",
+        "feature_summary": "1 failed, 3 passed in 0.03s"
+      }
+    }
+  },
+  "context-parameter-provenance-42": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "seed": 42,
+    "archive_sha256": "aa35fd291a6d3d0e282ee4807e8b6ed07cbafb79607bf92096c02718391ad338",
+    "validation": {
+      "baseline": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.41s",
+        "feature_summary": "2 failed in 0.06s"
+      },
+      "reference": {
+        "regression_exit": 0,
+        "feature_exit": 0,
+        "reward": 1.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.18s",
+        "feature_summary": "2 passed in 0.03s"
+      },
+      "mutant": {
+        "regression_exit": 0,
+        "feature_exit": 1,
+        "reward": 0.0,
+        "expected": true,
+        "regression_summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.33s",
+        "feature_summary": "2 failed in 0.03s"
+      }
+    }
+  }
+}

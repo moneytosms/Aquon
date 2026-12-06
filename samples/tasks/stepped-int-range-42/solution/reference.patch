@@ -1,0 +1,24 @@
+--- a/src/click/types.py	2026-12-06 08:05:10.238457714 +0530
++++ b/src/click/types.py	2026-12-06 08:05:10.238501760 +0530
+@@ -1435,3 +1435,21 @@
+     default: str
+     range: str
+     required: str
++
++
++class SteppedIntRange(IntRange):
++    name = "stepped integer range"
++
++    def __init__(self, min=-5, max=11, *, step=5):
++        if any(type(value) is not int for value in (min, max, step)):
++            raise ValueError("min, max, and step must be integers")
++        if min > max or step < 1:
++            raise ValueError("bounds must be ordered and step positive")
++        super().__init__(min=min, max=max)
++        self.step = step
++
++    def convert(self, value, param, ctx):
++        value = super().convert(value, param, ctx)
++        if (value - self.min) % self.step:
++            self.fail(f"{value} is not on the allowed step grid", param, ctx)
++        return value

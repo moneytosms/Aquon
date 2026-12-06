@@ -1,0 +1,6 @@
+[
+  "test_feature.py::test_explicit_alias_and_help",
+  "test_feature.py::test_real_command_wins_collision",
+  "test_feature.py::test_missing_and_chained_aliases",
+  "test_feature.py::test_aliases_are_copied"
+]

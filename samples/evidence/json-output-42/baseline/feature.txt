@@ -1,0 +1,128 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_indentation_and_unicode _________________________
+
+    def test_indentation_and_unicode():
+        buf = io.StringIO()
+>       click.utils.echo_json({"z": "café", "a": 4}, file=buf)
+        ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_json'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+>       raise AttributeError(name)
+E       AttributeError: echo_json
+
+src/click/utils.py:676: AttributeError
+______________________________ test_compact_order ______________________________
+
+    def test_compact_order():
+        buf = io.StringIO()
+>       click.utils.echo_json({"z": [1, 2], "a": True}, file=buf, indent=None)
+        ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_json'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+>       raise AttributeError(name)
+E       AttributeError: echo_json
+
+src/click/utils.py:676: AttributeError
+______________________________ test_error_stream _______________________________
+
+    def test_error_stream():
+        @click.command()
+        def cmd():
+            click.utils.echo_json(["é"], err=True, indent=None)
+        run = CliRunner().invoke(cmd)
+>       assert run.exit_code == 0, run.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result AttributeError('echo_json')>.exit_code
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:21: AssertionError
+_____________________ test_serialization_failure_is_atomic _____________________
+
+    def test_serialization_failure_is_atomic():
+        buf = io.StringIO()
+        with pytest.raises(TypeError):
+>           click.utils.echo_json(object(), file=buf)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'echo_json'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name in {
+            "LazyFile",
+            "KeepOpenFile",
+            "make_default_short_help",
+            "PacifyFlushWrapper",
+            "safecall",
+            "get_text_stream",
+            "get_binary_stream",
+        }:
+            warnings.warn(
+                f"'click.utils.{name}' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return globals()[f"_{name}"]
+    
+>       raise AttributeError(name)
+E       AttributeError: echo_json
+
+src/click/utils.py:676: AttributeError
+- generated xml file: /tmp/aquon/aquon-run/evidence/json-output-42/baseline/feature.xml -
+=========================== short test summary info ============================
+FAILED ../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py::test_indentation_and_unicode
+FAILED ../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py::test_compact_order
+FAILED ../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py::test_error_stream
+FAILED ../aquon/aquon-run/tasks/json-output-42/tests/test_feature.py::test_serialization_failure_is_atomic
+4 failed in 0.05s

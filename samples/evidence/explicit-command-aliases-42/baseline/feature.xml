@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.141" timestamp="2026-12-06T08:05:58.763220+05:30" hostname="ee901f219756"><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_explicit_alias_and_help" time="0.000"><failure message="AttributeError: AliasedGroup">def test_explicit_alias_and_help():
+&gt;       app = group({'ls': "list"})
+              ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:5: in group
+    @click.group(cls=click.core.AliasedGroup, aliases=aliases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AliasedGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: AliasedGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_real_command_wins_collision" time="0.000"><failure message="AttributeError: AliasedGroup">def test_real_command_wins_collision():
+&gt;       app = group({'ls': "list"})
+              ^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:5: in group
+    @click.group(cls=click.core.AliasedGroup, aliases=aliases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AliasedGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: AliasedGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_missing_and_chained_aliases" time="0.000"><failure message="AttributeError: AliasedGroup">def test_missing_and_chained_aliases():
+&gt;       app = group({'ls': "list", "chain": 'ls', "bad": "missing"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:5: in group
+    @click.group(cls=click.core.AliasedGroup, aliases=aliases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AliasedGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: AliasedGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase><testcase classname="aquon.aquon-run.tasks.explicit-command-aliases-42.tests.test_feature" name="test_aliases_are_copied" time="0.000"><failure message="AttributeError: AliasedGroup">def test_aliases_are_copied():
+        aliases = {'ls': "list"}
+&gt;       app = group(aliases)
+              ^^^^^^^^^^^^^^
+
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../aquon/aquon-run/tasks/explicit-command-aliases-42/tests/test_feature.py:5: in group
+    @click.group(cls=click.core.AliasedGroup, aliases=aliases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'AliasedGroup'
+
+    def __getattr__(name: str) -&gt; object:
+        import warnings
+    
+        if name == "BaseCommand":
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+&gt;       raise AttributeError(name)
+E       AttributeError: AliasedGroup
+
+src/click/core.py:3825: AttributeError</failure></testcase></testsuite></testsuites>

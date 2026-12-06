@@ -1,0 +1,37 @@
+--- a/src/click/types.py	2026-12-06 08:04:49.803083731 +0530
++++ b/src/click/types.py	2026-12-06 08:04:49.803128879 +0530
+@@ -1435,3 +1435,34 @@
+     default: str
+     range: str
+     required: str
++
++
++class DelimitedChoice(ParamType):
++    name = "delimited choice"
++
++    def __init__(self, choices, *, separator=';', max_items=5):
++        if not isinstance(separator, str) or len(separator) != 1:
++            raise ValueError("separator must be one character")
++        if type(max_items) is not int or max_items < 1:
++            raise ValueError("max_items must be a positive integer")
++        self.choices = tuple(choices)
++        self.separator = separator
++        self.max_items = max_items
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, str):
++            value = value.split(self.separator)
++        if isinstance(value, (tuple, list)):
++            tokens = tuple(v.strip() if isinstance(v, str) else v for v in value)
++        else:
++            self.fail("expected a delimited choice list", param, ctx)
++        if not tokens or len(tokens) > self.max_items:
++            self.fail("invalid number of choices", param, ctx)
++        seen = set()
++        for token in tokens:
++            if not isinstance(token, str) or not token or token not in self.choices:
++                self.fail(f"invalid choice: {token!r}", param, ctx)
++            if token in seen:
++                self.fail(f"duplicate choice: {token!r}", param, ctx)
++            seen.add(token)
++        return tokens
