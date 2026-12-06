@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="poster-title">
+<title id="poster-title">Aquon factory cam shows an incoming coding task</title>
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#254654"/></pattern></defs>
+<path fill="#0d2430" d="M0 0h1280v720H0z"/><path fill="url(#g)" d="M0 0h1280v720H0z"/>
+<path fill="#173844" stroke="#4b6e75" stroke-width="2" d="M92 119h1096v482H92z"/>
+<path fill="#112a35" d="M94 121h1092v53H94z"/>
+<g fill="#9fe9d3"><circle cx="125" cy="147" r="5"/><circle cx="144" cy="147" r="5"/><circle cx="163" cy="147" r="5"/></g>
+<g fill="#eef9f4" font-family="system-ui,sans-serif"><text x="137" y="273" font-size="30" font-weight="650" fill="#a3f3db">AQUON / FACTORY CAM</text><text x="132" y="384" font-size="80" font-weight="800">One patch.</text><text x="132" y="477" font-size="80" font-weight="800">Three trials.</text><text x="138" y="541" font-size="23" fill="#c0d7dc">Silent demo · 50 seconds</text></g>
+<g fill="none" stroke="#9fe9d3" stroke-width="5"><path d="M872 452v-100l97-57 97 57v100l-97 57Z"/><path d="m872 352 97 57 97-57m-97 57v100m-49-185 98 58"/></g>
+<path fill="#9fe9d3" d="m951 360 37 22-37 22z"/>
+</svg>

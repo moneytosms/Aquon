@@ -8,7 +8,7 @@ Use the [organizer's Track 1 brief](https://hack2skill.com/event/innodata?sectio
 | Exactly five distinct working feature tasks | `samples/tasks/` plus generator, task instructions and two seed summaries | Included |
 | Required folders, Dockerfile, requirements, reference patches and manifests | `task.toml`, `environment/`, `tests/`, `solution/`; `python scripts/audit_release.py --harbor` | Local artifact checks |
 | Regression-aware partial reward, no reward on infrastructure errors | `score.py`, audit’s synthetic regression and error controls, and captured local trials | Locally verified; Docker not implied |
-| Harbor 0.25 no-op = 0 and oracle = 1 on all five | `./validate_harbor.sh samples/tasks harbor-jobs`; per-trial result JSON | Requires successful Docker run |
+| Harbor 0.25 no-op = 0 and oracle = 1 on all five | `./validate_harbor.sh samples/tasks harbor-jobs`; per-trial result JSON | [Verified on GitHub Actions](https://github.com/moneytosms/Aquon/actions/runs/47652310080/job/146090925142) |
 | Inspectable source, sample packages, evidence and explainability | README, design notes, instruction manifests, [local evidence](samples/evidence/) | Included |
 | Public GitHub URL, external demo video, PDF deck under 5 MB | Verify both links signed out, then upload PDF in the form | Check live links and portal |
 | Signed-out deploy URL | Companion evidence and video player; not a required separate field | Optional |

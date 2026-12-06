@@ -1,0 +1,68 @@
+{
+  "source": "https://github.com/moneytosms/Aquon/actions/runs/47652310080/job/146090925142",
+  "source_commit": "03950dc5c8b453b15f3a1813ed53b49d86de126f",
+  "runner": "GitHub Actions Ubuntu runner with Docker",
+  "harbor_version": "0.25.0",
+  "results": [
+    {
+      "time_utc": "2026-12-06T13:00:37.4263063Z",
+      "task": "context-parameter-provenance-42",
+      "agent": "nop",
+      "reward": 0
+    },
+    {
+      "time_utc": "2026-12-06T13:01:05.2902183Z",
+      "task": "context-parameter-provenance-42",
+      "agent": "oracle",
+      "reward": 1
+    },
+    {
+      "time_utc": "2026-12-06T13:01:32.8995037Z",
+      "task": "delimited-choice-42",
+      "agent": "nop",
+      "reward": 0
+    },
+    {
+      "time_utc": "2026-12-06T13:02:00.7258651Z",
+      "task": "delimited-choice-42",
+      "agent": "oracle",
+      "reward": 1
+    },
+    {
+      "time_utc": "2026-12-06T13:02:28.1061456Z",
+      "task": "explicit-command-aliases-42",
+      "agent": "nop",
+      "reward": 0
+    },
+    {
+      "time_utc": "2026-12-06T13:02:55.4126835Z",
+      "task": "explicit-command-aliases-42",
+      "agent": "oracle",
+      "reward": 1
+    },
+    {
+      "time_utc": "2026-12-06T13:03:22.7054559Z",
+      "task": "json-output-42",
+      "agent": "nop",
+      "reward": 0
+    },
+    {
+      "time_utc": "2026-12-06T13:03:50.1508228Z",
+      "task": "json-output-42",
+      "agent": "oracle",
+      "reward": 1
+    },
+    {
+      "time_utc": "2026-12-06T13:04:17.4813086Z",
+      "task": "stepped-int-range-42",
+      "agent": "nop",
+      "reward": 0
+    },
+    {
+      "time_utc": "2026-12-06T13:04:45.9342704Z",
+      "task": "stepped-int-range-42",
+      "agent": "oracle",
+      "reward": 1
+    }
+  ]
+}

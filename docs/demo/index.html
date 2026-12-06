@@ -4,36 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102633">
-<meta name="description" content="Watch Aquon’s Coding Task Factory prototype and read the walkthrough.">
-<title>Aquon demo video</title>
+<meta name="description" content="A 50-second silent demo of Aquon, Team Optional’s Coding Task Factory. Explore the five tasks and verified Docker results.">
+<title>Watch Aquon run | Coding Task Factory</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="watch.css">
+<script src="watch.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to demo</a>
 <header class="mast"><div class="wrap bar">
 <a href="../" class="brand"><img src="../favicon.svg" alt="" width="30" height="30"> Aquon</a>
-<nav aria-label="Main"><a href="../#example">Worked example</a><a href="../#matrix">Evidence</a></nav>
+<nav aria-label="Main"><a href="../#example">Worked example</a><a href="#proof">Verified results</a></nav>
 </div></header>
-<main id="main" class="wrap segment">
-<p class="eyebrow">INNODATA AI HACKATHON / TEAM OPTIONAL</p>
-<h1 style="font-size:clamp(2.15rem,4.8vw,4.25rem);max-width:none">Aquon’s prototype in action</h1>
-<p class="measure" id="video-description">See how a coding task is packaged and why a patch that still produces valid JSON can lose credit. The walkthrough shows local evidence, not a completed Harbor Docker run.</p>
-<video class="video" controls playsinline preload="metadata" aria-describedby="video-description">
+<main id="main">
+<section class="watch" aria-labelledby="watch-title">
+<div class="wrap film">
+<div class="film-intro"><div><p class="eyebrow inverse">TEAM OPTIONAL / INNODATA TRACK 1</p>
+<h1 id="watch-title">Watch Aquon run</h1></div>
+<p class="film-summary">See five coding tasks come off the line and one plausible patch lose credit.</p></div>
+<figure id="video" class="film-frame">
+<figcaption class="film-rail"><span><i aria-hidden="true"></i> FACTORY CAM / 01</span><span>0:50 · SILENT · CAPTIONS</span></figcaption>
+<video id="aquon-video" class="video" muted controls playsinline preload="metadata" poster="poster.svg" aria-label="Aquon silent demo, 50 seconds" aria-describedby="watch-note">
 <source src="../assets/Aquon-Demo.mp4" type="video/mp4">
 Your browser cannot play this video inline. <a href="../assets/Aquon-Demo.mp4">Download the demo MP4</a>.
 </video>
-<div class="video-links"><a href="../assets/Aquon-Demo.mp4" download>Download the demo MP4</a><a href="#walkthrough">Read the walkthrough</a></div>
-<section class="demo-guide" id="walkthrough" aria-labelledby="walkthrough-heading">
-<h2 id="walkthrough-heading">Walkthrough in text</h2>
-<ol>
-<li>Aquon starts from a pinned Click revision. It generates five tasks with instructions, a reference implementation, an environment, and tests.</li>
-<li>The JSON task must preserve Unicode. The test calls the new function with <code>["é"]</code> and expects it on standard error, with one trailing newline and nothing on standard output.</li>
-<li>The near miss escapes the character despite producing valid JSON. It passes two of four feature checks. The correct reference passes all four, and Click’s upstream tests pass in both runs.</li>
-<li>All five local baselines earned zero and all five references earned full credit. Harbor parsed the task configurations, but the walkthrough does not claim container results.</li>
+</figure>
+<div class="film-actions"><button id="play-aquon" type="button" hidden>Play video</button><a href="../assets/Aquon-Demo.mp4" download>Download MP4</a><a href="#walkthrough">Read transcript</a></div>
+<p class="film-note" id="watch-note">Captions are built in. The clip shows a local run; the separate Docker results are below.</p>
+</div>
+</section>
+<section class="wrap segment" id="proof" aria-labelledby="proof-title">
+<p class="eyebrow">VERIFICATION / HARBOR 0.25.0</p>
+<h2 id="proof-title">All ten Docker checks passed</h2>
+<div class="proof-strip">
+<div><strong>5/5</strong><span>Unchanged checkouts scored zero</span></div>
+<div><strong>5/5</strong><span>Reference fixes scored full credit</span></div>
+<div><strong>5</strong><span>Different tasks, one pinned Click revision</span></div>
+</div>
+<div class="proof-links"><a href="https://github.com/moneytosms/Aquon/actions/runs/47652310080/job/146090925142">View GitHub Actions run</a><a href="../harbor-results.json" download>Download scores as JSON</a><a href="../#matrix">Open local score explorer</a></div>
+</section>
+<section class="wrap segment" id="walkthrough" aria-labelledby="walkthrough-heading">
+<p class="eyebrow">THE DEMO IN TEXT</p>
+<h2 id="walkthrough-heading">One patch looks right until it runs</h2>
+<ol class="watch-steps">
+<li><strong>Generate five tasks.</strong> Aquon starts from the pinned Click revision and packages each task with instructions, tests and a reference fix.</li>
+<li><strong>Run the JSON check.</strong> The function must write <code>["é"]</code> to standard error, followed by one newline, without writing to standard output.</li>
+<li><strong>Catch the near miss.</strong> The flawed patch escapes the character and still emits valid JSON. It only passes two of four feature checks. The correct fix passes all four.</li>
 </ol>
-<p><a href="../#matrix">Inspect all five tasks and download the logs summary</a></p>
 </section>
 </main>
-<footer class="wrap foot"><span>Aquon / Team Optional</span><a href="../">Back to the evidence explorer ↗</a></footer>
+<footer class="wrap foot"><span>Aquon / Team Optional</span><a href="../">Back to the factory ↗</a></footer>
 </body></html>

@@ -21,7 +21,7 @@
 <div><p class="eyebrow inverse">INNODATA AI HACKATHON / TEAM OPTIONAL</p>
 <h1>The test has to<br class="wide"> catch the near miss.</h1>
 <p class="lede">Aquon generates five coding tasks from one clean Click revision and checks that their tests can tell a working fix from a plausible wrong one.</p>
-<div class="hero-actions"><a href="demo/" class="primary">Watch the demo <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#example">Inspect a failed check</a></div></div>
+<div class="hero-actions"><a href="demo/?play=1" class="primary">Watch the demo <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#example">Inspect a failed check</a></div></div>
 <figure class="factory" id="factory" data-phase="0" aria-labelledby="factory-title">
 <div class="factory-bar"><span><span class="indicator"></span> FLOOR 01 / AQUON WORKS</span><span>ILLUSTRATED PIPELINE</span></div>
 <svg class="factory-art" viewBox="0 0 600 335" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -164,8 +164,8 @@ assert run.stderr == '["é"]\n'
 <noscript><p>Interactive seed switching requires JavaScript. The seed 42 scores above and both <a href="seed-42.json">seed 42</a> and <a href="seed-17.json">seed 17</a> summaries remain available.</p></noscript>
 </section>
 <section id="scope" class="verification">
-<div class="wrap segment ver-grid"><div><p class="eyebrow">03 / VERIFICATION SCOPE</p><h2>What ran, and what didn’t</h2><p>Harbor 0.25.0 parsed all ten task configurations. This page presents the recorded local pytest evidence, not a container or a live coding-agent trial.</p></div>
-<div><p class="eyebrow">DOCKER VALIDATION</p><h3>Run on a Docker-enabled host</h3><pre><code>./validate_harbor.sh samples/tasks harbor-jobs</code></pre><p class="small">Expected per task: no-op reward 0, oracle reward 1. Docker trials are not claimed here.</p></div></div>
+<div class="wrap segment ver-grid"><div><p class="eyebrow">03 / VERIFICATION</p><h2>All ten Docker trials passed</h2><p>The score explorer above shows local pytest. A separate Harbor 0.25.0 run on GitHub Actions verified that all five unchanged checkouts scored zero and all five reference fixes scored one.</p><a href="demo/#proof">See the verification results</a></div>
+<div><p class="eyebrow">REPRODUCE THE DOCKER RUN</p><h3>Run on a Docker-enabled host</h3><pre><code>./validate_harbor.sh samples/tasks harbor-jobs</code></pre><a href="https://github.com/moneytosms/Aquon/actions/runs/47652310080/job/146090925142">Inspect the verified run</a></div></div>
 </section>
 </main>
 <footer class="wrap foot"><span>Aquon / Team Optional</span><a href="https://github.com/pallets/click/tree/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">Pinned Click revision ↗</a></footer>

@@ -42,6 +42,8 @@ Use a fresh output directory for each run. Try `--seed 17 --out run-17` to repro
 
 ### Run the official Docker checks
 
+[GitHub Actions verified all ten trials](https://github.com/moneytosms/Aquon/actions/runs/47652310080/job/146090925142): every no-op earned 0 and every oracle earned 1.
+
 ```bash
 python -m pip install 'harbor==0.25.0'
 docker info
